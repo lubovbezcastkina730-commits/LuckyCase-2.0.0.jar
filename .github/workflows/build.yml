@@ -10,6 +10,8 @@ jobs:
           distribution: temurin
           java-version: '25'
       - run: unzip -o '*.zip'
+      - run: |
+          sed -i 's/slot >= 45) {/slot >= 45 \&\& slot < 54) {/; s/s >= 45))/s >= 45 \&\& s < 54))/' LuckyCases-2.0/src/main/java/ru/bedworld/luckycases/CaseListener.java
       - run: mvn -B clean package -f LuckyCases-2.0/pom.xml
       - uses: actions/upload-artifact@v4
         with:
